@@ -1,0 +1,27 @@
+ReflectionTools/
+├── ReflectionTools.sln
+│
+├── MiniUHT/                      # 类库：代码生成器（对标 UE 的 UHT）
+│   ├── MiniUHT.csproj
+│   ├── Models/
+│   │   ├── ClassInfo.cs          # 解析结果：类信息
+│   │   └── PropertyInfo.cs       # 解析结果：属性信息
+│   ├── Parser/
+│   │   └── HeaderParser.cs       # 头文件解析器（正则提取 UCLASS/UPROPERTY）
+│   ├── Generator/
+│   │   ├── CodeGenerator.cs      # 代码生成器基类/接口
+│   │   ├── HeaderGenerator.cs    # 生成 .reflected.h
+│   │   └── SourceGenerator.cs    # 生成 .reflected.cpp
+│   └── UHTDriver.cs              # UHT 入口：协调解析 + 生成
+│
+├── MiniUBT/                      # 控制台应用：构建调度器（对标 UE 的 UBT）
+│   ├── MiniUBT.csproj
+│   ├── Compiler/
+│   │   └── MSVCCompiler.cs       # 封装 cl.exe 调用
+│   └── Program.cs                # 主入口：扫描 → 调 UHT → 调编译器
+│
+└── TestProject/                  # 测试用 C++ 项目
+    ├── MiniReflect.h             # 反射基础头文件
+    ├── Enemy.h                   # 带 UCLASS 标记的头文件
+    ├── Enemy.cpp
+    └── main.cpp
